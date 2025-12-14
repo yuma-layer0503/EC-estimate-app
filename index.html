@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>見積もりスタジオ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="capture.js"></script>
+</head>
+<body>
+  <div class="gradient-bg"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark"></div>
+      <div class="title">
+        <span class="label">Estimate</span>
+        <strong>見積もりスタジオ</strong>
+      </div>
+    </div>
+    <nav class="actions">
+      <button class="ghost" id="resetSelections">リセット</button>
+      <button class="primary" id="exportDraft">ドラフト保存</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="hero glass" id="captureTarget">
+      <div>
+        <p class="eyebrow">見積もり構成</p>
+        <h1>機能1〜10を選択</h1>
+        <p class="lede">各機能は「なし / あり / カスタマイズ機能付き」から選択。左から右へ行くほど高額です。</p>
+        <p class="hint">この画面は外枠だけです。価格や計算式は後で調整できます。</p>
+      </div>
+      <div class="estimate-card glass">
+        <div class="estimate-head">
+          <div>
+            <p class="eyebrow">見積書</p>
+            <h2 class="estimate-title">プロジェクト見積</h2>
+            <p class="muted">クライアント名・案件名は後で差し替え可能</p>
+          </div>
+          <div class="stamp">DRAFT</div>
+        </div>
+        <div class="estimate-meta">
+          <div class="meta-item">
+            <span>見積番号</span>
+            <strong>ES-2025-001</strong>
+          </div>
+          <div class="meta-item">
+            <span>発行日</span>
+            <strong>2025-12-14</strong>
+          </div>
+          <div class="meta-item">
+            <span>有効期限</span>
+            <strong>2026-01-31</strong>
+          </div>
+          <div class="meta-item">
+            <span>担当者</span>
+            <strong>寺田 太郎</strong>
+          </div>
+        </div>
+        <div class="estimate-total">
+          <div class="total-label">見積金額</div>
+          <div class="total-value" id="totalAmount">¥0</div>
+          <div class="total-sub">選択済み <span id="selectedCount">0 / 10</span></div>
+        </div>
+      </div>
+      <div class="capture-actions">
+        <button class="ghost" id="captureButton">スクショをコピー</button>
+      </div>
+    </section>
+
+    <section class="card glass feature-list" id="featureList" aria-label="機能選択リスト"></section>
+    <p class="note">※ 左（なし）から右（カスタマイズ機能付き）に行くほど高くなります。価格は仮置きです。</p>
+  </main>
+</body>
+</html>
+
